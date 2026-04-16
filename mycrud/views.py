@@ -1,0 +1,42 @@
+from django.shortcuts import render,redirect
+from .models import Student
+
+# Create your views here.
+
+def index(request):
+    data = Student.objects.all()
+    context = {'data': data}
+    return render(request,'index.html',context)
+
+def insertdata(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        age = request.POST.get('age')
+        gender = request.POST.get('gender')
+        student = Student(name=name,email=email,age=age,gender=gender)
+        student.save()
+    return redirect('/')
+    return render(request, 'index.html')
+def updatedata(request, id):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        age = request.POST.get('age')
+        gender = request.POST.get('gender')
+
+        edit = Student.objects.get(id=id)
+        edit.name = name
+        edit.email = email
+        edit.age = age
+        edit.gender = gender
+        edit.save()
+        return redirect('/')
+    data = Student.objects.get(id=id)
+    context = {'data': data}
+    return render(request, 'edit.html', context)
+def delete(request, id):
+    data = Student.objects.get(id=id)
+    data.delete()
+    return redirect('/')
+    return render(request, 'index.html')
